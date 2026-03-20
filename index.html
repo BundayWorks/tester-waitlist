@@ -14,173 +14,433 @@
   :root {
     --amber: #f59e0b;
     --amber-dark: #d97706;
-    --blue: #2563eb;
-    --blue-dark: #1d4ed8;
+    --amber-light: #fef3c7;
     --slate-900: #0f172a;
     --slate-800: #1e293b;
     --slate-700: #334155;
     --slate-600: #475569;
     --slate-500: #64748b;
     --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
     --slate-200: #e2e8f0;
     --slate-100: #f1f5f9;
     --slate-50: #f8fafc;
+    --bg: #f0f0ec;
     --green: #059669;
     --red: #dc2626;
+    --blue: #2563eb;
   }
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--slate-50);
-    color: var(--slate-800);
+    background: var(--bg);
+    color: var(--slate-900);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ── Hero ─────────────────────────────────────────── */
-  .hero {
-    background: var(--slate-900);
-    color: #fff;
-    padding: 48px 24px 56px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -40%;
-    left: -20%;
-    width: 140%;
-    height: 180%;
-    background: radial-gradient(ellipse at 30% 50%, rgba(245,158,11,0.12) 0%, transparent 60%),
-                radial-gradient(ellipse at 70% 60%, rgba(37,99,235,0.1) 0%, transparent 50%);
-    pointer-events: none;
-  }
-  .hero-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
-
-  .logo {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    background: var(--amber);
-    display: inline-flex;
+  /* ── Navbar ────────────────────────────────────────── */
+  .navbar {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    font-weight: 900;
-    color: var(--slate-900);
-    margin-bottom: 24px;
-  }
-
-  .badge {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    background: rgba(245,158,11,0.15);
-    color: var(--amber);
-    margin-bottom: 20px;
-  }
-
-  .hero h1 {
-    font-size: 32px;
-    font-weight: 900;
-    line-height: 1.2;
-    margin-bottom: 16px;
-  }
-  .hero h1 span { color: var(--amber); }
-
-  .hero p {
-    font-size: 16px;
-    color: var(--slate-400);
-    line-height: 1.6;
-    max-width: 520px;
+    justify-content: space-between;
+    padding: 20px 48px;
+    max-width: 1200px;
     margin: 0 auto;
   }
-
-  .spots-counter {
-    display: inline-flex;
+  .navbar-brand {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--slate-900);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .navbar-right {
+    display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 24px;
-    padding: 10px 20px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--slate-400);
   }
-  .spots-counter .dot {
-    width: 8px;
-    height: 8px;
+  .spots-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate-600);
+  }
+  .spots-pill .dot {
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--green);
     animation: pulse-dot 2s ease-in-out infinite;
   }
+  .nav-cta {
+    padding: 10px 22px;
+    background: var(--amber);
+    color: var(--slate-900);
+    border: none;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--amber-dark); transform: translateY(-1px); }
+
   @keyframes pulse-dot {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.5; transform: scale(1.3); }
   }
 
+  /* ── Hero ─────────────────────────────────────────── */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 48px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-text {
+    max-width: 520px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--slate-600);
+    margin-bottom: 28px;
+  }
+  .hero-badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+
+  .hero-text h1 {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--slate-900);
+    margin-bottom: 24px;
+  }
+  .hero-text h1 .accent {
+    color: var(--amber);
+  }
+
+  .hero-text .subtitle {
+    font-size: 17px;
+    color: var(--slate-500);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 440px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--slate-900);
+    color: #fff;
+    border: none;
+    border-radius: 32px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--slate-700); transform: translateY(-1px); }
+  .btn-secondary {
+    padding: 14px 32px;
+    background: #fff;
+    color: var(--slate-900);
+    border: 2px solid var(--slate-200);
+    border-radius: 32px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--slate-400); transform: translateY(-1px); }
+
+  /* ── App Mockup Card ──────────────────────────────── */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .app-card {
+    width: 300px;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
+    transform: rotate(2deg);
+    position: relative;
+  }
+
+  .app-card-image {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(135deg, #e8d5b7 0%, #d4b896 40%, #c9a97c 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .app-card-image::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+  }
+  .app-card-image .room-details {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 18px;
+    color: #fff;
+  }
+  .listing-badge {
+    display: inline-block;
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 10px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--slate-700);
+  }
+  .room-details .location {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  .room-details .type {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 4px;
+  }
+  .room-details .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .room-details .price {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .verified-badge {
+    padding: 4px 10px;
+    background: var(--green);
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .app-card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 18px;
+  }
+  .action-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border: 2px solid var(--slate-200);
+    background: #fff;
+    cursor: default;
+  }
+  .action-btn.reject { color: var(--red); border-color: rgba(220,38,38,0.2); }
+  .action-btn.chat { color: var(--amber); border-color: rgba(245,158,11,0.3); background: var(--amber-light); }
+  .action-btn.like { color: var(--amber); border-color: rgba(245,158,11,0.3); background: var(--amber); color: #fff; }
+
+  /* Floating notification */
+  .float-notif {
+    position: absolute;
+    top: -10px;
+    right: -20px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    animation: float-in 0.6s ease-out;
+    z-index: 2;
+  }
+  .float-notif .notif-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #fff;
+  }
+  .float-notif .notif-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate-900);
+    line-height: 1.3;
+  }
+  .float-notif .notif-text small {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--slate-400);
+  }
+  @keyframes float-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Divider ──────────────────────────────────────── */
+  .section-divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+  .section-divider hr {
+    border: none;
+    border-top: 1px solid var(--slate-300);
+  }
+
   /* ── What to Expect ──────────────────────────────── */
   .expect {
-    max-width: 720px;
-    margin: -28px auto 0;
-    padding: 0 24px;
-    position: relative;
-    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 48px;
+  }
+  .expect-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .expect-header h2 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .expect-header p {
+    font-size: 15px;
+    color: var(--slate-500);
   }
   .expect-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
   }
   .expect-card {
     background: #fff;
-    border-radius: 14px;
-    padding: 20px 16px;
+    border-radius: 16px;
+    padding: 28px 24px;
     text-align: center;
     border: 1px solid var(--slate-200);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
   }
-  .expect-card .icon { font-size: 28px; margin-bottom: 8px; }
-  .expect-card h3 { font-size: 13px; font-weight: 700; color: var(--slate-800); margin-bottom: 4px; }
-  .expect-card p { font-size: 11px; color: var(--slate-500); line-height: 1.5; }
+  .expect-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+  }
+  .expect-card .icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--amber-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .expect-card h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--slate-900);
+    margin-bottom: 8px;
+  }
+  .expect-card p {
+    font-size: 13px;
+    color: var(--slate-500);
+    line-height: 1.6;
+  }
 
   /* ── Form Section ────────────────────────────────── */
   .form-section {
-    max-width: 520px;
-    margin: 40px auto 0;
-    padding: 0 24px 60px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
   }
   .form-section h2 {
-    font-size: 22px;
-    font-weight: 800;
+    font-size: 28px;
+    font-weight: 900;
     text-align: center;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
   }
   .form-section .form-subtitle {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--slate-500);
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
 
   .form-card {
     background: #fff;
-    border-radius: 16px;
-    padding: 32px 28px;
+    border-radius: 20px;
+    padding: 36px 32px;
     border: 1px solid var(--slate-200);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
   }
 
   .field { margin-bottom: 20px; }
-  .field:last-of-type { margin-bottom: 24px; }
+  .field:last-of-type { margin-bottom: 28px; }
 
   .field label {
     display: block;
@@ -221,8 +481,8 @@
   .field input:focus,
   .field select:focus,
   .field textarea:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.12);
     background: #fff;
   }
   .field select { cursor: pointer; }
@@ -261,22 +521,22 @@
   .radio-group input[type="radio"] {
     width: auto;
     padding: 0;
-    accent-color: var(--blue);
+    accent-color: var(--amber);
   }
   .radio-group input[type="radio"]:checked + span {
-    color: var(--blue);
+    color: var(--amber-dark);
     font-weight: 600;
   }
   .radio-group label:has(input:checked) {
-    border-color: var(--blue);
-    background: rgba(37,99,235,0.04);
+    border-color: var(--amber);
+    background: rgba(245,158,11,0.06);
   }
 
   .submit-btn {
     width: 100%;
     padding: 14px;
     border: none;
-    border-radius: 12px;
+    border-radius: 32px;
     background: var(--slate-900);
     color: #fff;
     font-size: 15px;
@@ -356,14 +616,30 @@
     color: var(--slate-600);
     font-weight: 500;
   }
+  .copy-btn {
+    margin-top: 12px;
+    padding: 10px 24px;
+    border: 2px solid var(--slate-200);
+    border-radius: 24px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--slate-700);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { border-color: var(--slate-400); }
 
   /* ── Footer ──────────────────────────────────────── */
   .footer {
     text-align: center;
-    padding: 24px;
+    padding: 32px 24px;
     font-size: 12px;
     color: var(--slate-400);
-    border-top: 1px solid var(--slate-200);
+    border-top: 1px solid var(--slate-300);
+    max-width: 1200px;
+    margin: 0 auto;
   }
   .footer a { color: var(--amber-dark); text-decoration: none; font-weight: 600; }
 
@@ -396,56 +672,121 @@
   .form-error.visible { display: block; }
 
   /* ── Responsive ──────────────────────────────────── */
+  @media (max-width: 900px) {
+    .navbar { padding: 16px 24px; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 24px 24px 48px;
+      gap: 40px;
+      text-align: center;
+    }
+    .hero-text { max-width: 100%; margin: 0 auto; }
+    .hero-text h1 { font-size: 40px; }
+    .hero-text .subtitle { margin-left: auto; margin-right: auto; }
+    .hero-buttons { justify-content: center; }
+    .hero-visual { order: -1; }
+    .app-card { width: 260px; }
+    .float-notif { right: -10px; top: -5px; padding: 8px 12px; }
+    .expect { padding: 48px 24px; }
+    .expect-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .expect-card { display: flex; align-items: center; gap: 16px; text-align: left; padding: 20px; }
+    .expect-card .icon { margin-bottom: 0; flex-shrink: 0; }
+    .section-divider { padding: 0 24px; }
+  }
   @media (max-width: 640px) {
-    .hero { padding: 36px 20px 48px; }
-    .hero h1 { font-size: 26px; }
-    .hero p { font-size: 14px; }
-    .expect { padding: 0 16px; }
-    .expect-grid { grid-template-columns: 1fr; gap: 8px; }
-    .expect-card { display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px 16px; }
-    .expect-card .icon { margin-bottom: 0; font-size: 24px; }
-    .expect-card h3 { margin-bottom: 0; }
+    .navbar { padding: 14px 16px; }
+    .navbar-brand { font-size: 19px; }
+    .spots-pill { display: none; }
+    .hero { padding: 16px 16px 40px; }
+    .hero-text h1 { font-size: 32px; letter-spacing: -1px; }
+    .hero-text .subtitle { font-size: 15px; }
+    .btn-primary, .btn-secondary { padding: 12px 24px; font-size: 14px; }
+    .app-card { width: 230px; }
+    .app-card-image { height: 220px; }
+    .expect-header h2 { font-size: 24px; }
     .form-section { padding: 0 16px 48px; }
-    .form-card { padding: 24px 20px; }
+    .form-card { padding: 24px 20px; border-radius: 16px; }
+    .form-section h2 { font-size: 22px; }
     .field-row { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
+<!-- ── Navbar ────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="#" class="navbar-brand">Porchpal</a>
+  <div class="navbar-right">
+    <div class="spots-pill">
+      <span class="dot"></span>
+      <span>50 spots available</span>
+    </div>
+    <a href="#register" class="nav-cta">Become a Tester</a>
+  </div>
+</nav>
+
 <!-- ── Hero ──────────────────────────────────────────── -->
 <section class="hero">
-  <div class="hero-inner">
-    <div class="logo">P</div>
-    <div class="badge">Early Access — Beta Testers Wanted</div>
-    <h1>Help Us Build the Future of <span>Renting in Lagos</span></h1>
-    <p>Porchpal lets renters find apartments directly from existing tenants — no agents, no nonsense. We're inviting 50 people to test the product before we launch.</p>
-    <div class="spots-counter">
-      <span class="dot"></span>
-      <span>50 spots available — register to secure yours</span>
+  <div class="hero-text">
+    <div class="hero-badge"><span class="dot"></span> BETA TESTERS WANTED — LAGOS &amp; IBADAN</div>
+    <h1>Test the Future of <span class="accent">Renting in Lagos.</span></h1>
+    <p class="subtitle">We're building a P2P rental marketplace where tenants connect directly. No agents, no nonsense. Be one of 50 people to try it before anyone else.</p>
+    <div class="hero-buttons">
+      <a href="#register" class="btn-primary">Register as a Tester</a>
+      <a href="#expect" class="btn-secondary">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="float-notif">
+      <div class="notif-icon">&#9889;</div>
+      <div class="notif-text">New Match!<small>Someone is interested in your listing</small></div>
+    </div>
+    <div class="app-card">
+      <div class="app-card-image">
+        <span class="listing-badge">Listed 2 Days Ago</span>
+        <div class="room-details">
+          <div class="location">Surulere, Lagos</div>
+          <div class="type">2 Bedroom apartment</div>
+          <div class="price-row">
+            <span class="price">N2.0m - N2.5m / year</span>
+            <span class="verified-badge">Verified</span>
+          </div>
+        </div>
+      </div>
+      <div class="app-card-actions">
+        <div class="action-btn reject">&#10007;</div>
+        <div class="action-btn chat">&#9993;</div>
+        <div class="action-btn like">&#9829;</div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ── What to Expect ───────────────────────────────── -->
-<section class="expect">
+<div class="section-divider"><hr></div>
+
+<section class="expect" id="expect">
+  <div class="expect-header">
+    <h2>What to Expect</h2>
+    <p>A quick, easy testing experience — here's how it works.</p>
+  </div>
   <div class="expect-grid">
     <div class="expect-card">
-      <div class="icon">🎥</div>
+      <div class="icon">&#127909;</div>
       <div>
         <h3>Live Walkthrough</h3>
-        <p>We'll walk you through the product on a Google Meet call</p>
+        <p>We'll walk you through the product on a quick Google Meet call</p>
       </div>
     </div>
     <div class="expect-card">
-      <div class="icon">🧪</div>
+      <div class="icon">&#129514;</div>
       <div>
         <h3>Real-Time Testing</h3>
         <p>Test the product on your device and share your honest reactions</p>
       </div>
     </div>
     <div class="expect-card">
-      <div class="icon">🔄</div>
+      <div class="icon">&#128260;</div>
       <div>
         <h3>Multiple Sessions</h3>
         <p>We fix what you find and invite you back to see the changes</p>
@@ -454,8 +795,10 @@
   </div>
 </section>
 
+<div class="section-divider"><hr></div>
+
 <!-- ── Registration Form ────────────────────────────── -->
-<section class="form-section">
+<section class="form-section" id="register" style="padding-top: 64px;">
   <h2>Register Your Interest</h2>
   <p class="form-subtitle">Takes less than a minute. We'll send session details to confirmed testers.</p>
 
@@ -537,7 +880,7 @@
       <div class="share-note">
         Know someone who'd be a great tester? Share this page with them — we need all 50 spots filled.
       </div>
-      <button onclick="navigator.clipboard.writeText(window.location.href).then(()=>{this.textContent='Link Copied! \u2713';setTimeout(()=>{this.textContent='Copy Link to Share'},2000)})" style="margin-top:12px;padding:10px 24px;border:2px solid var(--slate-200);border-radius:8px;background:#fff;font-size:13px;font-weight:600;font-family:inherit;color:var(--slate-700);cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='var(--slate-400)'" onmouseout="this.style.borderColor='var(--slate-200)'">Copy Link to Share</button>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText(window.location.href).then(()=>{this.textContent='Link Copied! \u2713';setTimeout(()=>{this.textContent='Copy Link to Share'},2000)})">Copy Link to Share</button>
     </div>
 
     <p class="disclaimer">Your information is only used to coordinate testing sessions. We won't spam you.</p>
@@ -588,11 +931,11 @@
 
     const count = getRegistrations().length;
     const remaining = Math.max(0, 50 - count);
-    const counter = document.querySelector('.spots-counter span:last-child');
+    const counter = document.querySelector('.spots-pill span:last-child');
     if (counter) {
       counter.textContent = remaining > 0
-        ? `${remaining} spot${remaining !== 1 ? 's' : ''} remaining — register now`
-        : 'All spots filled — join the waitlist';
+        ? `${remaining} spot${remaining !== 1 ? 's' : ''} left`
+        : 'All spots filled';
     }
   }
 
@@ -668,11 +1011,11 @@
   const count = getRegistrations().length;
   if (count > 0) {
     const remaining = Math.max(0, 50 - count);
-    const counter = document.querySelector('.spots-counter span:last-child');
+    const counter = document.querySelector('.spots-pill span:last-child');
     if (counter && remaining < 50) {
       counter.textContent = remaining > 0
-        ? `${remaining} spot${remaining !== 1 ? 's' : ''} remaining — register now`
-        : 'All spots filled — join the waitlist';
+        ? `${remaining} spot${remaining !== 1 ? 's' : ''} left`
+        : 'All spots filled';
     }
   }
 
