@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porchpal — Join Our Beta Testing Session</title>
+<meta name="description" content="Be one of 50 testers to get early access to Porchpal before launch. Help us build the future of renting in Lagos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --amber: #f59e0b;
+    --amber-dark: #d97706;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --green: #059669;
+    --red: #dc2626;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--slate-50);
+    color: var(--slate-800);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Hero ─────────────────────────────────────────── */
+  .hero {
+    background: var(--slate-900);
+    color: #fff;
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -20%;
+    width: 140%;
+    height: 180%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(245,158,11,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 60%, rgba(37,99,235,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--amber);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--slate-900);
+    margin-bottom: 24px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    background: rgba(245,158,11,0.15);
+    color: var(--amber);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--amber); }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--slate-400);
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .spots-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate-400);
+  }
+  .spots-counter .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* ── What to Expect ──────────────────────────────── */
+  .expect {
+    max-width: 720px;
+    margin: -28px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .expect-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .expect-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid var(--slate-200);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .expect-card .icon { font-size: 28px; margin-bottom: 8px; }
+  .expect-card h3 { font-size: 13px; font-weight: 700; color: var(--slate-800); margin-bottom: 4px; }
+  .expect-card p { font-size: 11px; color: var(--slate-500); line-height: 1.5; }
+
+  /* ── Form Section ────────────────────────────────── */
+  .form-section {
+    max-width: 520px;
+    margin: 40px auto 0;
+    padding: 0 24px 60px;
+  }
+  .form-section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .form-section .form-subtitle {
+    font-size: 13px;
+    color: var(--slate-500);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .form-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 28px;
+    border: 1px solid var(--slate-200);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  .field { margin-bottom: 20px; }
+  .field:last-of-type { margin-bottom: 24px; }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--slate-800);
+    margin-bottom: 6px;
+  }
+  .field label .required { color: var(--red); }
+  .field .hint {
+    font-size: 11px;
+    color: var(--slate-400);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--slate-200);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 500;
+    color: var(--slate-800);
+    background: var(--slate-50);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--slate-400);
+    font-weight: 400;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    background: #fff;
+  }
+  .field select { cursor: pointer; }
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Radio group */
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 2px solid var(--slate-200);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--slate-600);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--slate-50);
+    margin-bottom: 0;
+  }
+  .radio-group label:hover {
+    border-color: var(--slate-400);
+  }
+  .radio-group input[type="radio"] {
+    width: auto;
+    padding: 0;
+    accent-color: var(--blue);
+  }
+  .radio-group input[type="radio"]:checked + span {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .radio-group label:has(input:checked) {
+    border-color: var(--blue);
+    background: rgba(37,99,235,0.04);
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--slate-900);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .submit-btn:hover { background: var(--slate-700); transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .submit-btn .spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin: 0 auto;
+  }
+  .submit-btn.loading .btn-text { display: none; }
+  .submit-btn.loading .spinner { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .disclaimer {
+    font-size: 11px;
+    color: var(--slate-400);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+
+  /* ── Success State ───────────────────────────────── */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 48px 28px;
+  }
+  .success-state.visible { display: block; }
+  .success-state .check {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(5,150,105,0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  .success-state h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--slate-900);
+    margin-bottom: 8px;
+  }
+  .success-state p {
+    font-size: 14px;
+    color: var(--slate-500);
+    line-height: 1.6;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .success-state .share-note {
+    margin-top: 24px;
+    padding: 14px 20px;
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--slate-600);
+    font-weight: 500;
+  }
+
+  /* ── Footer ──────────────────────────────────────── */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--slate-400);
+    border-top: 1px solid var(--slate-200);
+  }
+  .footer a { color: var(--amber-dark); text-decoration: none; font-weight: 600; }
+
+  /* ── Error ───────────────────────────────────────── */
+  .field-error {
+    font-size: 11px;
+    color: var(--red);
+    font-weight: 500;
+    margin-top: 4px;
+    display: none;
+  }
+  .field.error input,
+  .field.error select {
+    border-color: var(--red);
+  }
+  .field.error .field-error { display: block; }
+
+  .form-error {
+    background: rgba(220,38,38,0.08);
+    border: 1px solid rgba(220,38,38,0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--red);
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: none;
+    text-align: center;
+  }
+  .form-error.visible { display: block; }
+
+  /* ── Responsive ──────────────────────────────────── */
+  @media (max-width: 640px) {
+    .hero { padding: 36px 20px 48px; }
+    .hero h1 { font-size: 26px; }
+    .hero p { font-size: 14px; }
+    .expect { padding: 0 16px; }
+    .expect-grid { grid-template-columns: 1fr; gap: 8px; }
+    .expect-card { display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px 16px; }
+    .expect-card .icon { margin-bottom: 0; font-size: 24px; }
+    .expect-card h3 { margin-bottom: 0; }
+    .form-section { padding: 0 16px 48px; }
+    .form-card { padding: 24px 20px; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Hero ──────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="logo">P</div>
+    <div class="badge">Early Access — Beta Testers Wanted</div>
+    <h1>Help Us Build the Future of <span>Renting in Lagos</span></h1>
+    <p>Porchpal lets renters find apartments directly from existing tenants — no agents, no nonsense. We're inviting 50 people to test the product before we launch.</p>
+    <div class="spots-counter">
+      <span class="dot"></span>
+      <span>50 spots available — register to secure yours</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── What to Expect ───────────────────────────────── -->
+<section class="expect">
+  <div class="expect-grid">
+    <div class="expect-card">
+      <div class="icon">🎥</div>
+      <div>
+        <h3>Live Walkthrough</h3>
+        <p>We'll walk you through the product on a Google Meet call</p>
+      </div>
+    </div>
+    <div class="expect-card">
+      <div class="icon">🧪</div>
+      <div>
+        <h3>Real-Time Testing</h3>
+        <p>Test the product on your device and share your honest reactions</p>
+      </div>
+    </div>
+    <div class="expect-card">
+      <div class="icon">🔄</div>
+      <div>
+        <h3>Multiple Sessions</h3>
+        <p>We fix what you find and invite you back to see the changes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Registration Form ────────────────────────────── -->
+<section class="form-section">
+  <h2>Register Your Interest</h2>
+  <p class="form-subtitle">Takes less than a minute. We'll send session details to confirmed testers.</p>
+
+  <div class="form-card">
+    <div class="form-error" id="formError"></div>
+
+    <form id="registrationForm">
+      <div class="field">
+        <label>Full Name <span class="required">*</span></label>
+        <input type="text" name="full_name" placeholder="e.g. Tunde Adeyemi" required autocomplete="name">
+        <div class="field-error">Please enter your name</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>WhatsApp Number <span class="required">*</span></label>
+          <input type="tel" name="phone" placeholder="e.g. 08012345678" required autocomplete="tel">
+          <div class="field-error">Enter a valid phone number</div>
+        </div>
+        <div class="field">
+          <label>Email <span class="hint">(optional)</span></label>
+          <input type="email" name="email" placeholder="you@email.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What device will you test on? <span class="required">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="device" value="android" required><span>Android Phone</span></label>
+          <label><input type="radio" name="device" value="iphone"><span>iPhone</span></label>
+          <label><input type="radio" name="device" value="laptop"><span>Laptop / Desktop</span></label>
+          <label><input type="radio" name="device" value="tablet"><span>Tablet / iPad</span></label>
+        </div>
+        <div class="field-error">Please select your device</div>
+      </div>
+
+      <div class="field">
+        <label>Are you currently looking for a place to rent?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="house_hunting" value="yes"><span>Yes, actively looking</span></label>
+          <label><input type="radio" name="house_hunting" value="soon"><span>Planning to soon</span></label>
+          <label><input type="radio" name="house_hunting" value="no"><span>Not right now</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Which Lagos area are you most familiar with? <span class="hint">(optional)</span></label>
+        <input type="text" name="area" placeholder="e.g. Yaba, Surulere, Lekki, Ikeja...">
+      </div>
+
+      <div class="field">
+        <label>How did you hear about this? <span class="hint">(optional)</span></label>
+        <select name="source">
+          <option value="">Select one...</option>
+          <option value="whatsapp">WhatsApp message</option>
+          <option value="friend">A friend told me</option>
+          <option value="twitter">Twitter / X</option>
+          <option value="instagram">Instagram</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Anything else you'd like us to know? <span class="hint">(optional)</span></label>
+        <textarea name="notes" placeholder="Questions, concerns, or just say hi..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="btn-text">Register as a Tester</span>
+        <div class="spinner"></div>
+      </button>
+    </form>
+
+    <div class="success-state" id="successState">
+      <div class="check">&#10003;</div>
+      <h3>You're In!</h3>
+      <p>Thanks for registering. We'll send you session details on WhatsApp before Saturday. Keep an eye on your messages.</p>
+      <div class="share-note">
+        Know someone who'd be a great tester? Share this page with them — we need all 50 spots filled.
+      </div>
+      <button onclick="navigator.clipboard.writeText(window.location.href).then(()=>{this.textContent='Link Copied! \u2713';setTimeout(()=>{this.textContent='Copy Link to Share'},2000)})" style="margin-top:12px;padding:10px 24px;border:2px solid var(--slate-200);border-radius:8px;background:#fff;font-size:13px;font-weight:600;font-family:inherit;color:var(--slate-700);cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='var(--slate-400)'" onmouseout="this.style.borderColor='var(--slate-200)'">Copy Link to Share</button>
+    </div>
+
+    <p class="disclaimer">Your information is only used to coordinate testing sessions. We won't spam you.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2026 <a href="https://useporchpal.com">Porchpal</a> — Tenants helping tenants find home.</p>
+</footer>
+
+<script>
+(function() {
+  // ⚠️ REPLACE THIS with your deployed Google Apps Script URL
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxKqmpXBvOYednhgA18zBr_avpWb5bFSC4wVLD5MGch4Mu-t8kibWGfI6BLpMxQ4KgRGA/exec';
+  const STORAGE_KEY = 'porchpal_tester_registrations';
+  const form = document.getElementById('registrationForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const successState = document.getElementById('successState');
+  const formError = document.getElementById('formError');
+
+  function getRegistrations() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch { return []; }
+  }
+
+  function saveRegistration(data) {
+    const registrations = getRegistrations();
+    registrations.push(data);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+  }
+
+  function isValidPhone(phone) {
+    const cleaned = phone.replace(/[\s\-()]/g, '');
+    return /^(\+?234|0)[789]\d{9}$/.test(cleaned);
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.field.error').forEach(f => f.classList.remove('error'));
+    formError.classList.remove('visible');
+  }
+
+  function showSuccess() {
+    form.style.display = 'none';
+    successState.classList.add('visible');
+    submitBtn.classList.remove('loading');
+    submitBtn.disabled = false;
+
+    const count = getRegistrations().length;
+    const remaining = Math.max(0, 50 - count);
+    const counter = document.querySelector('.spots-counter span:last-child');
+    if (counter) {
+      counter.textContent = remaining > 0
+        ? `${remaining} spot${remaining !== 1 ? 's' : ''} remaining — register now`
+        : 'All spots filled — join the waitlist';
+    }
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    clearErrors();
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    let hasError = false;
+
+    if (!data.full_name || data.full_name.trim().length < 2) {
+      form.querySelector('[name="full_name"]').closest('.field').classList.add('error');
+      hasError = true;
+    }
+
+    if (!data.phone || !isValidPhone(data.phone)) {
+      form.querySelector('[name="phone"]').closest('.field').classList.add('error');
+      hasError = true;
+    }
+
+    if (!data.device) {
+      form.querySelector('[name="device"]').closest('.field').classList.add('error');
+      hasError = true;
+    }
+
+    const existing = getRegistrations();
+    const cleanedPhone = data.phone?.replace(/[\s\-()]/g, '');
+    if (existing.some(r => r.phone?.replace(/[\s\-()]/g, '') === cleanedPhone)) {
+      formError.textContent = "This phone number has already been registered. We'll reach out to you soon!";
+      formError.classList.add('visible');
+      return;
+    }
+
+    if (hasError) return;
+
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+
+    const registration = {
+      id: crypto.randomUUID(),
+      registered_at: new Date().toISOString(),
+      full_name: data.full_name.trim(),
+      phone: data.phone.trim(),
+      email: data.email?.trim() || '',
+      device: data.device,
+      house_hunting: data.house_hunting || '',
+      area: data.area?.trim() || '',
+      source: data.source || '',
+      notes: data.notes?.trim() || '',
+    };
+
+    // Send to Google Sheets, then save locally
+    fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(registration),
+    })
+    .then(() => {
+      saveRegistration(registration);
+      showSuccess();
+    })
+    .catch(() => {
+      // Save locally even if network fails — don't lose the registration
+      saveRegistration(registration);
+      showSuccess();
+    });
+  });
+
+  // Update spots on load
+  const count = getRegistrations().length;
+  if (count > 0) {
+    const remaining = Math.max(0, 50 - count);
+    const counter = document.querySelector('.spots-counter span:last-child');
+    if (counter && remaining < 50) {
+      counter.textContent = remaining > 0
+        ? `${remaining} spot${remaining !== 1 ? 's' : ''} remaining — register now`
+        : 'All spots filled — join the waitlist';
+    }
+  }
+
+  // Clear error on input
+  form.addEventListener('input', function(e) {
+    const field = e.target.closest('.field');
+    if (field) field.classList.remove('error');
+  });
+})();
+</script>
+
+</body>
+</html>
